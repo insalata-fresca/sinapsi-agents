@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sinapsi Review v0.1 Repo Overlay Policy",
+  "type": "object",
+  "properties": {
+    "protected_paths": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Glob or prefix patterns whose modification fails the protected_paths deterministic check."
+    },
+    "required_checks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Check names that MUST report 'pass' via --checks; missing or not_run fails closed as INCONCLUSIVE."
+    },
+    "blocking_severities": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Severity labels treated as blocking (defaults to blocking, blocker, critical, high, error, p0, p1)."
+    }
+  },
+  "additionalProperties": false
+}

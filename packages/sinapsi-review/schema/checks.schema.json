@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sinapsi Review v0.1.1 Caller-Reported Checks",
+  "type": "object",
+  "required": ["snapshot", "checks"],
+  "additionalProperties": false,
+  "properties": {
+    "snapshot": {
+      "type": "object",
+      "description": "Exact Git snapshot on which these caller-reported checks were executed. Full head_sha is always required; dirty working trees (--allow-dirty) also require diff_sha256.",
+      "required": ["head_sha"],
+      "properties": {
+        "base_sha": { "type": "string", "pattern": "^([0-9a-fA-F]{40}|[0-9a-fA-F]{64})$" },
+        "head_sha": { "type": "string", "pattern": "^([0-9a-fA-F]{40}|[0-9a-fA-F]{64})$" },
+        "diff_sha256": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" }
+      },
+      "additionalProperties": false
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          { "enum": ["pass", "fail", "not_run", "not_applicable"] },
+          {
+            "type": "object",
+            "required": ["status"],
+            "properties": {
+              "status": { "enum": ["pass", "fail", "not_run", "not_applicable"] },
+              "detail": { "type": "string" }
+            }
+          }
+        ]
+      }
+    }
+  }
+}
